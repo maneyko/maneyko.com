@@ -4,16 +4,14 @@
 *.jpg
 *.jpeg
 *.png
+*.pdf
 
-/local/*
-/files/*
-/private/*
-/static/Peter.pdf
-/public/static/*.pdf
+/local/
+/files/
+/private/
 
 *.local
-.env.local
-/config/nginx/local/
+/config/
 
+/.wrangler/
 node_modules/
-package-lock.json

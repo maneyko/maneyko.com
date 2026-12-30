@@ -1,0 +1,8 @@
+{
+  "name": "maneyko.com",
+  "private": true,
+  "scripts": {
+    "dev": "bunx wrangler pages dev public",
+    "deploy": "ls public/static/IMG_1955_sq2.jpg public/static/Peter_2025.pdf && bunx wrangler pages deploy public --project-name maneyko-com --branch master"
+  }
+}
