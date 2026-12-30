@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="google" content="notranslate">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Work+Sans:100&display=swap">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <title>Peter's Webpage!</title>
+  </head>
+  <body>
+    <br />
+    <br />
+
+    <div class="row">
+      <div class="col-12">
+        <h1 class="text-center">
+          <span class="name-text">Peter Maneykowski</span>
+        </h1>
+      </div>
+    </div>
+
+    <br />
+
+    <div class="row">
+      <div class="col-12">
+        <p class="text-center">
+          <img class="main-pic rounded-circle"
+               style="border: 1px solid"
+               width="220"
+               height="220"
+               alt="Peter Maneykowski"
+               src="/static/IMG_1955_sq2.jpg">
+        </p>
+      </div>
+    </div>
+
+    <br />
+
+    <div class="row">
+      <div class="col-4 col-md-2">
+        <p class="text-center">
+          Resume
+          <br />
+          <a class="a-icon" target="_blank" href="/static/Peter_2025.pdf"><i class="fa fa-icon fa-file-text-o"></i></a>
+        </p>
+      </div>
+      <div class="col-4 col-md-2">
+        <p class="text-center">
+          LinkedIn
+          <br />
+          <a class="a-icon" target="_blank" href="https://www.linkedin.com/in/peter-maneykowski"><i class="fa fa-icon fa-linkedin linkedin-icon"></i></a>
+        </p>
+      </div>
+      <div class="col-4 col-md-2">
+        <p class="text-center">
+          Github
+          <br />
+          <a class="a-icon" target="_blank" href="https://github.com/maneyko"><i class="fa fa-icon fa-github-square"></i></a>
+        </p>
+      </div>
+      <div class="col-4 col-md-2">
+        <p class="text-center">
+          AngelList
+          <br />
+          <a class="a-icon" target="_blank" href="https://angel.co/peter-maneykowski-1"><i class="fa fa-icon fa-angellist"></i></a>
+        </p>
+      </div>
+      <div class="col-4 col-md-2">
+        <p class="text-center">
+          E-mail
+          <br />
+          <a class="a-icon" href="mailto:peter.maneykowski@gmail.com"><i class="fa fa-icon fa-envelope-o"></i></a>
+        </p>
+      </div>
+      <div class="col-4 col-md-2">
+        <p class="text-center">
+          Phone
+          <br />
+          <a class="a-icon" href="#"><i class="fa fa-icon fa-phone"></i></a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const picture = document.querySelector(".main-pic");
+      document.querySelector(".name-text").addEventListener("click", () => {
+        picture.style.display = picture.style.display === "none" ? "" : "none";
+      });
+      picture.addEventListener("click", () => {
+        picture.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

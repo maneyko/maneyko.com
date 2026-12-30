@@ -1,8 +1,39 @@
 # maneyko.com
 
-Source code for my personal website. Plain PHP, no framework, no build step.
+Source code for my personal website, in two versions while it moves off the GCP host:
 
-## Running it locally
+- `public/` is the static site on Cloudflare Pages, at `v2.maneyko.com`.
+- Everything else is the PHP site at `www.maneyko.com`: no framework, no build step.
+
+A change to the page goes in both until `www` moves to Pages.
+
+## The static site
+
+Plain HTML and CSS with no build. Run it locally with `python3 -m http.server -d public`.
+
+The Pages project, `maneyko-com`, is in `terraform-cloudflare`. A push does not deploy
+it; this does:
+
+```sh
+export CLOUDFLARE_API_TOKEN=$(< ~/workspace/maneyko/secrets/cloudflare/unknown.txt)
+export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  'https://api.cloudflare.com/client/v4/zones?name=maneyko.com' | jq -r '.result[0].account.id')
+bunx wrangler pages deploy public --project-name maneyko-com --branch master
+```
+
+The photo and the resume in `public/static/` are gitignored, and a deploy replaces the
+whole site, so **deploying from a fresh checkout drops them**. Copy them back from the
+live site first:
+
+```sh
+for file in IMG_1955_sq2.jpg Peter_2025.pdf; do
+  curl -f -o "public/static/$file" "https://v2.maneyko.com/static/$file"
+done
+```
+
+Without `404.html`, Pages answers every unknown path with the home page.
+
+## Running the PHP site locally
 
 ```sh
 scripts/run_server.sh -p 8089 -o

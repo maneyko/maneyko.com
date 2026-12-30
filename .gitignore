@@ -9,6 +9,7 @@
 /files/*
 /private/*
 /static/Peter.pdf
+/public/static/*.pdf
 
 *.local
 .env.local
