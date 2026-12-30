@@ -1,11 +1,11 @@
 # maneyko.com
 
-Source code for my personal website, in two versions while it moves off the GCP host:
+Source code for my personal website:
 
-- `public/` is the static site on Cloudflare Pages, at `v2.maneyko.com`.
-- Everything else is the PHP site at `www.maneyko.com`: no framework, no build step.
-
-A change to the page goes in both until `www` moves to Pages.
+- `public/` is the site: static files on Cloudflare Pages, at `www.maneyko.com` and
+  `v2.maneyko.com`. `maneyko.com` redirects to `www`.
+- Everything else is the PHP site it replaced. It is still on the GCP host, but no DNS
+  record for `www` or the apex points there.
 
 ## The static site
 
@@ -27,7 +27,7 @@ live site first:
 
 ```sh
 for file in IMG_1955_sq2.jpg Peter_2025.pdf; do
-  curl -f -o "public/static/$file" "https://v2.maneyko.com/static/$file"
+  curl -f -o "public/static/$file" "https://www.maneyko.com/static/$file"
 done
 ```
 
